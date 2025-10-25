@@ -1,7 +1,6 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
   "/admin/page": "app/admin/page.js",
-  "/api/admin/delete-registration/[id]/route": "app/api/admin/delete-registration/[id]/route.js",
   "/api/admin/registrations/route": "app/api/admin/registrations/route.js",
   "/page": "app/page.js",
   "/register/page": "app/register/page.js"

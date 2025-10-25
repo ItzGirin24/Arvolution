@@ -80,15 +80,12 @@ db.exec(`
     name TEXT,
     email TEXT,
     phone TEXT,
-    address TEXT
+    address TEXT,
+    competition TEXT,
+    google_id TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   )
 `);
-// Check if the competition column exists
-const columns = db.prepare(`PRAGMA table_info(registrations)`).all();
-const competitionColumn = columns.find((c)=>c.name === 'competition');
-if (!competitionColumn) {
-    db.exec(`ALTER TABLE registrations ADD COLUMN competition TEXT`);
-}
 // Insert admin user if not exists
 const adminUser = db.prepare('SELECT * FROM users WHERE username = ?').get('admin');
 if (!adminUser) {
@@ -109,10 +106,19 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$database$2e$js__$5b$app$2d$r
 ;
 ;
 async function POST(req) {
-    const { name, email, phone, address, competition } = await req.json();
+    const { name, email, phone, address, competitions, googleId } = await req.json();
     try {
-        const stmt = __TURBOPACK__imported__module__$5b$project$5d2f$database$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].prepare('INSERT INTO registrations (name, email, phone, address, competition) VALUES (?, ?, ?, ?, ?)');
-        stmt.run(name, email, phone, address, competition);
+        // competitions is an array, we need to handle multiple competitions
+        if (competitions && competitions.length > 0) {
+            for (const comp of competitions){
+                const stmt = __TURBOPACK__imported__module__$5b$project$5d2f$database$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].prepare('INSERT INTO registrations (name, email, phone, address, competition, google_id) VALUES (?, ?, ?, ?, ?, ?)');
+                stmt.run(name, email, phone, address, comp, googleId);
+            }
+        } else {
+            // Fallback for single competition or no competition
+            const stmt = __TURBOPACK__imported__module__$5b$project$5d2f$database$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].prepare('INSERT INTO registrations (name, email, phone, address, competition, google_id) VALUES (?, ?, ?, ?, ?, ?)');
+            stmt.run(name, email, phone, address, competitions || '', googleId);
+        }
         return __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
             message: 'Registration successful!'
         }, {
