@@ -1,0 +1,20 @@
+
+
+1/1
+
+Next.js 16.0.0
+Turbopack
+Runtime Error
+
+
+The default export is not a React Component in "/lomba/[slug]/page"
+Call Stack
+28
+
+Show 25 ignore-listed frame(s)
+async doRender
+file:///D:/Project/Visual%20studio/arvolution/.next/dev/server/chunks/ssr/node_modules_next_dist_8ece685d._.js (8066:28)
+async handleResponse
+file:///D:/Project/Visual%20studio/arvolution/.next/dev/server/chunks/ssr/node_modules_next_dist_8ece685d._.js (8272:32)
+async handler
+file:///D:/Project/Visual%20studio/arvolution/.next/dev/server/chunks/ssr/node_modules_next_dist_8ece685d._.js (8643:20)

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 52, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/girin/OneDrive/Dokumen/ARVO/lib/iron.js"],"sourcesContent":["\nimport { getIronSession } from 'iron-session';\nimport { cookies } from 'next/headers';\n\nexport const sessionOptions = {\n  password: process.env.SECRET_COOKIE_PASSWORD || 'complex_password_at_least_32_characters_long',\n  cookieName: 'arvolution-session',\n  cookieOptions: {\n    secure: process.env.NODE_ENV === 'production',\n  },\n};\n\nexport async function getSession() {\n    const cookieStore = await cookies();\n    return await getIronSession(cookieStore, sessionOptions);\n}\n"],"names":[],"mappings":";;;;;;AACA;AACA;;;AAEO,MAAM,iBAAiB;IAC5B,UAAU,QAAQ,GAAG,CAAC,sBAAsB,IAAI;IAChD,YAAY;IACZ,eAAe;QACb,QAAQ,oDAAyB;IACnC;AACF;AAEO,eAAe;IAClB,MAAM,cAAc,MAAM,IAAA,4IAAO;IACjC,OAAO,MAAM,IAAA,oKAAc,EAAC,aAAa;AAC7C","debugId":null}},
+    {"offset": {"line": 77, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/girin/OneDrive/Dokumen/ARVO/app/api/logout/route.js"],"sourcesContent":["\nimport { getSession } from '../../../lib/iron.js';\nimport { NextResponse } from 'next/server';\n\nexport async function GET(req) {\n  const session = await getSession();\n  session.destroy();\n  return NextResponse.redirect(new URL('/login', req.url));\n}\n"],"names":[],"mappings":";;;;AACA;AACA;;;AAEO,eAAe,IAAI,GAAG;IAC3B,MAAM,UAAU,MAAM,IAAA,2HAAU;IAChC,QAAQ,OAAO;IACf,OAAO,gJAAY,CAAC,QAAQ,CAAC,IAAI,IAAI,UAAU,IAAI,GAAG;AACxD","debugId":null}}]
+}

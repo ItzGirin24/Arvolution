@@ -1,0 +1,20 @@
+{
+  "node": {
+    "402a1afb73fdbde68e5dc4d46bd817bcdd8696fbb8": {
+      "workers": {
+        "app/admin/stats/page": {
+          "moduleId": 41768,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_ACTION_0",
+          "filename": "app/admin/stats/page.js"
+        }
+      },
+      "layer": {
+        "app/admin/stats/page": "rsc"
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "app/admin/stats/page.js"
+    }
+  },
+  "edge": {}
+}

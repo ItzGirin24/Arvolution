@@ -1,0 +1,12 @@
+[00:00:02.244] Server  LOG      ✓ Ready in 1354ms
+[00:00:05.281] Server  LOG      ○ Compiling / ...
+[00:00:08.157] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:09.932] Browser LOG     Using default stats
+[00:00:11.202] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:11.516] Browser LOG     Using default stats
+[00:00:52.786] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:53.302] Browser LOG     Using default stats
+[00:02:59.620] Server  WARN     ⚠ Cross origin request detected from 10.20.1.199 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+[00:02:59.651] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:03:00.942] Browser LOG     Using default stats
