@@ -23,11 +23,11 @@ var _s = __turbopack_context__.k.signature();
 const Header = ()=>{
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(53);
-    if ($[0] !== "43a7b9bf397982bba64f123e3eaad4d36140a0d96acefa74be94edbd9a304aea") {
+    if ($[0] !== "58596b19d49fc4fbf3afd116f2bab4c334f567d57c9571994f237a43e7a35c69") {
         for(let $i = 0; $i < 53; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "43a7b9bf397982bba64f123e3eaad4d36140a0d96acefa74be94edbd9a304aea";
+        $[0] = "58596b19d49fc4fbf3afd116f2bab4c334f567d57c9571994f237a43e7a35c69";
     }
     const [isOpen, setIsOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [scrolled, setScrolled] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
@@ -67,12 +67,12 @@ const Header = ()=>{
         t3 = $[5];
     }
     const closeMenu = t3;
-    const t4 = `sticky top-0 z-50 transition-all duration-500 ${scrolled ? "shadow-2xl bg-gradient-to-r from-stone-900/95 to-green-900/95 backdrop-blur-xl py-3" : "shadow-lg bg-gradient-to-r from-stone-500 to-green-900 py-4"}`;
+    const t4 = `sticky top-0 z-50 transition-all duration-500 ${scrolled ? "shadow-2xl bg-gradient-to-r from-stone-900/95 to-green-900/95 backdrop-blur-xl py-3" : "shadow-lg bg-gradient-to-r from-stone-900 to-green-900 py-4"}`;
     let t5;
     if ($[6] === Symbol.for("react.memo_cache_sentinel")) {
         t5 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             href: "/",
-            className: "flex items-center text-2xl font-extrabold tracking-wide text-stone-100 hover:opacity-90 transition-all duration-300 group",
+            className: "flex items-center text-xl md:text-2xl font-extrabold tracking-wide text-stone-100 hover:opacity-90 transition-all duration-300 group",
             onClick: closeMenu,
             "data-testid": "logo-link",
             children: [
@@ -80,27 +80,27 @@ const Header = ()=>{
                     className: "bg-gradient-to-br from-stone-100 to-gray-200 rounded-lg p-1 flex items-center shadow-lg group-hover:shadow-lime-400/50 transition-all duration-300 group-hover:scale-110",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                         src: "/Logo Arvo 25.26.png",
-                        alt: "/Logo Arvo 25.26.png",
-                        width: 46,
-                        height: 46,
-                        className: "rounded-md"
+                        alt: "Arvolution Logo",
+                        width: 40,
+                        height: 40,
+                        className: "rounded-md w-10 h-10 md:w-11 md:h-11"
                     }, void 0, false, {
                         fileName: "[project]/app/components/Header.js",
                         lineNumber: 57,
-                        columnNumber: 389
+                        columnNumber: 400
                     }, ("TURBOPACK compile-time value", void 0))
                 }, void 0, false, {
                     fileName: "[project]/app/components/Header.js",
                     lineNumber: 57,
-                    columnNumber: 203
+                    columnNumber: 214
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                    className: "ml-3 bg-gradient-to-r from-amber-300 via-lime-300 to-amber-400 bg-clip-text text-transparent group-hover:from-lime-300 group-hover:to-amber-300 transition-all duration-300",
+                    className: "ml-2 md:ml-3 bg-gradient-to-r from-amber-300 via-lime-300 to-amber-400 bg-clip-text text-transparent group-hover:from-lime-300 group-hover:to-amber-300 transition-all duration-300",
                     children: "Arvolution"
                 }, void 0, false, {
                     fileName: "[project]/app/components/Header.js",
                     lineNumber: 57,
-                    columnNumber: 504
+                    columnNumber: 536
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
@@ -300,7 +300,7 @@ const Header = ()=>{
     if ($[31] === Symbol.for("react.memo_cache_sentinel")) {
         t23 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             href: "/register",
-            className: "px-6 py-2.5 bg-gradient-to-r from-lime-400 to-amber-400 hover:from-lime-300 hover:to-amber-300 text-green-900 font-bold rounded-lg shadow-lg hover:shadow-lime-400/50 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5",
+            className: "px-4 lg:px-6 py-2 lg:py-2.5 bg-gradient-to-r from-lime-400 to-amber-400 hover:from-lime-300 hover:to-amber-300 text-green-900 font-bold rounded-lg shadow-lg hover:shadow-lime-400/50 transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 text-sm lg:text-base",
             "data-testid": "nav-register",
             children: "Daftar"
         }, void 0, false, {
@@ -315,7 +315,7 @@ const Header = ()=>{
     let t24;
     if ($[32] !== t18 || $[33] !== t22) {
         t24 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
-            className: "hidden md:flex items-center space-x-8",
+            className: "hidden md:flex items-center space-x-6 lg:space-x-8",
             children: [
                 t18,
                 t22,
@@ -335,7 +335,7 @@ const Header = ()=>{
     let t25;
     if ($[35] !== t14 || $[36] !== t24) {
         t25 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "container mx-auto flex justify-between items-center px-5",
+            className: "container mx-auto flex justify-between items-center px-4 md:px-6 lg:px-8",
             children: [
                 t5,
                 t14,
@@ -411,7 +411,7 @@ const Header = ()=>{
             className: "w-full text-center animate-slideInLeft animation-delay-200",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                 href: "/register",
-                className: "block w-full bg-gradient-to-r from-lime-400 to-amber-400 hover:from-lime-300 hover:to-amber-300 text-green-900 font-bold px-6 py-3 rounded-lg shadow-lg transition-all duration-300 hover:scale-105",
+                className: "block w-full bg-gradient-to-r from-lime-400 to-amber-400 hover:from-lime-300 hover:to-amber-300 text-green-900 font-bold px-4 md:px-6 py-3 rounded-lg shadow-lg transition-all duration-300 hover:scale-105 text-sm md:text-base",
                 onClick: closeMenu,
                 "data-testid": "mobile-nav-register",
                 children: "Daftar Sekarang"
@@ -432,7 +432,7 @@ const Header = ()=>{
     let t32;
     if ($[43] !== t28 || $[44] !== t30) {
         t32 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
-            className: "flex flex-col items-center space-y-6 p-8",
+            className: "flex flex-col items-center space-y-4 md:space-y-6 p-6 md:p-8",
             children: [
                 t28,
                 t30,

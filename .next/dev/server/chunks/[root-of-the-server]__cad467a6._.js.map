@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 46, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/girin/OneDrive/Dokumen/ARVO/app/api/admin/registrations/route.js"],"sourcesContent":["import { NextResponse } from 'next/server';\r\nimport { getSession } from '../../../lib/iron.js';\r\nimport db from '../../../database.js';\r\n\r\nexport async function GET() {\r\n  try {\r\n    const session = await getSession();\r\n\r\n    if (!session.user) {\r\n      return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });\r\n    }\r\n\r\n    const registrations = db.prepare('SELECT * FROM registrations ORDER BY created_at DESC').all();\r\n    return NextResponse.json(registrations, { status: 200 });\r\n  } catch (error) {\r\n    console.error(error);\r\n    return NextResponse.json({ message: 'Failed to fetch registrations' }, { status: 500 });\r\n  }\r\n}\r\n"],"names":[],"mappings":";;;;AAAA;;;;;;;;;;;;;;AAIO,eAAe;IACpB,IAAI;QACF,MAAM,UAAU,MAAM;QAEtB,IAAI,CAAC,QAAQ,IAAI,EAAE;YACjB,OAAO,gJAAY,CAAC,IAAI,CAAC;gBAAE,SAAS;YAAe,GAAG;gBAAE,QAAQ;YAAI;QACtE;QAEA,MAAM,gBAAgB,GAAG,OAAO,CAAC,wDAAwD,GAAG;QAC5F,OAAO,gJAAY,CAAC,IAAI,CAAC,eAAe;YAAE,QAAQ;QAAI;IACxD,EAAE,OAAO,OAAO;QACd,QAAQ,KAAK,CAAC;QACd,OAAO,gJAAY,CAAC,IAAI,CAAC;YAAE,SAAS;QAAgC,GAAG;YAAE,QAAQ;QAAI;IACvF;AACF","debugId":null}}]
+}

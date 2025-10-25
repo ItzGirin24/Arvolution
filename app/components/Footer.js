@@ -12,17 +12,6 @@ const Footer = () => {
       url: "https://instagram.com/arvolution.id",
     },
     {
-      name: "TikTok",
-      icon: (
-        <img
-          src="/tiktok-logo.png"
-          alt="TikTok"
-          className="w-5 h-5 object-contain"
-        />
-      ),
-      url: "https://tiktok.com/@arvolution.id",
-    },
-    {
       name: "WhatsApp",
       icon: (
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

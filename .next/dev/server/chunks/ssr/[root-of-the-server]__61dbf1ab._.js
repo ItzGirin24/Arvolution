@@ -90,8 +90,8 @@ const ContactPage = ()=>{
     const contacts = [
         {
             name: "WhatsApp",
-            value: "0877-3210-0000",
-            href: "https://wa.me/628773210000",
+            value: "0857-0188-3951",
+            href: "https://wa.me/6285701883951",
             icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(WhatsappIcon, {}, void 0, false, {
                 fileName: "[project]/app/contact/page.js",
                 lineNumber: 29,
@@ -122,15 +122,15 @@ const ContactPage = ()=>{
             color: "from-pink-500 to-purple-600"
         },
         {
-            name: "TikTok",
-            value: "@arvolution.id",
-            href: "https://tiktok.com/@arvolution.id",
-            icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(TiktokIcon, {}, void 0, false, {
+            name: "Instagram OSIS",
+            value: "@osisarwestro",
+            href: "https://www.instagram.com/osisarwestro/",
+            icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(InstagramIcon, {}, void 0, false, {
                 fileName: "[project]/app/contact/page.js",
                 lineNumber: 50,
                 columnNumber: 13
             }, ("TURBOPACK compile-time value", void 0)),
-            color: "from-gray-800 to-gray-900"
+            color: "from-pink-500 to-purple-600"
         }
     ];
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {

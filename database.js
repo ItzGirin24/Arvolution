@@ -20,17 +20,12 @@ db.exec(`
     name TEXT,
     email TEXT,
     phone TEXT,
-    address TEXT
+    address TEXT,
+    competition TEXT,
+    google_id TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   )
 `);
-
-// Check if the competition column exists
-const columns = db.prepare(`PRAGMA table_info(registrations)`).all();
-const competitionColumn = columns.find(c => c.name === 'competition');
-
-if (!competitionColumn) {
-  db.exec(`ALTER TABLE registrations ADD COLUMN competition TEXT`);
-}
 
 // Insert admin user if not exists
 const adminUser = db.prepare('SELECT * FROM users WHERE username = ?').get('admin');

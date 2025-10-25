@@ -83,15 +83,12 @@ db.exec(`
     name TEXT,
     email TEXT,
     phone TEXT,
-    address TEXT
+    address TEXT,
+    competition TEXT,
+    google_id TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   )
 `);
-// Check if the competition column exists
-const columns = db.prepare(`PRAGMA table_info(registrations)`).all();
-const competitionColumn = columns.find((c)=>c.name === 'competition');
-if (!competitionColumn) {
-    db.exec(`ALTER TABLE registrations ADD COLUMN competition TEXT`);
-}
 // Insert admin user if not exists
 const adminUser = db.prepare('SELECT * FROM users WHERE username = ?').get('admin');
 if (!adminUser) {
@@ -368,6 +365,22 @@ const AdminPage = async ()=>{
                                                     fileName: "[project]/app/admin/page.js",
                                                     lineNumber: 105,
                                                     columnNumber: 19
+                                                }, ("TURBOPACK compile-time value", void 0)),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
+                                                    className: "py-3 px-5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider",
+                                                    children: "Waktu Pendaftaran"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/app/admin/page.js",
+                                                    lineNumber: 106,
+                                                    columnNumber: 19
+                                                }, ("TURBOPACK compile-time value", void 0)),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
+                                                    className: "py-3 px-5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider",
+                                                    children: "Aksi"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/app/admin/page.js",
+                                                    lineNumber: 107,
+                                                    columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
@@ -390,7 +403,7 @@ const AdminPage = async ()=>{
                                                         children: reg.id
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/admin/page.js",
-                                                        lineNumber: 111,
+                                                        lineNumber: 113,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -398,7 +411,7 @@ const AdminPage = async ()=>{
                                                         children: reg.name
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/admin/page.js",
-                                                        lineNumber: 112,
+                                                        lineNumber: 114,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -406,7 +419,7 @@ const AdminPage = async ()=>{
                                                         children: reg.email
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/admin/page.js",
-                                                        lineNumber: 113,
+                                                        lineNumber: 115,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -414,7 +427,7 @@ const AdminPage = async ()=>{
                                                         children: reg.phone
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/admin/page.js",
-                                                        lineNumber: 114,
+                                                        lineNumber: 116,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -422,7 +435,7 @@ const AdminPage = async ()=>{
                                                         children: reg.address
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/admin/page.js",
-                                                        lineNumber: 115,
+                                                        lineNumber: 117,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -432,23 +445,48 @@ const AdminPage = async ()=>{
                                                             children: reg.competition
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/admin/page.js",
-                                                            lineNumber: 117,
+                                                            lineNumber: 119,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/admin/page.js",
-                                                        lineNumber: 116,
+                                                        lineNumber: 118,
+                                                        columnNumber: 21
+                                                    }, ("TURBOPACK compile-time value", void 0)),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                        className: "py-4 px-5 text-sm text-gray-700",
+                                                        children: reg.created_at ? new Date(reg.created_at).toLocaleString('id-ID') : '-'
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/app/admin/page.js",
+                                                        lineNumber: 123,
+                                                        columnNumber: 21
+                                                    }, ("TURBOPACK compile-time value", void 0)),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                        className: "py-4 px-5 text-sm",
+                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                            onClick: ()=>handleDelete(reg.id),
+                                                            className: "text-red-600 hover:text-red-900 font-medium",
+                                                            disabled: deletingId === reg.id,
+                                                            children: deletingId === reg.id ? 'Menghapus...' : 'Hapus'
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/admin/page.js",
+                                                            lineNumber: 127,
+                                                            columnNumber: 23
+                                                        }, ("TURBOPACK compile-time value", void 0))
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/app/admin/page.js",
+                                                        lineNumber: 126,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, reg.id, true, {
                                                 fileName: "[project]/app/admin/page.js",
-                                                lineNumber: 110,
+                                                lineNumber: 112,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     }, void 0, false, {
                                         fileName: "[project]/app/admin/page.js",
-                                        lineNumber: 108,
+                                        lineNumber: 110,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
@@ -475,7 +513,7 @@ const AdminPage = async ()=>{
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(UserIcon, {}, void 0, false, {
                                                             fileName: "[project]/app/admin/page.js",
-                                                            lineNumber: 134,
+                                                            lineNumber: 148,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -483,13 +521,13 @@ const AdminPage = async ()=>{
                                                             children: reg.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/admin/page.js",
-                                                            lineNumber: 135,
+                                                            lineNumber: 149,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/admin/page.js",
-                                                    lineNumber: 133,
+                                                    lineNumber: 147,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -497,13 +535,13 @@ const AdminPage = async ()=>{
                                                     children: reg.competition
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/admin/page.js",
-                                                    lineNumber: 137,
+                                                    lineNumber: 151,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/admin/page.js",
-                                            lineNumber: 132,
+                                            lineNumber: 146,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -514,14 +552,14 @@ const AdminPage = async ()=>{
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(EmailIcon, {}, void 0, false, {
                                                             fileName: "[project]/app/admin/page.js",
-                                                            lineNumber: 144,
+                                                            lineNumber: 158,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         reg.email
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/admin/page.js",
-                                                    lineNumber: 143,
+                                                    lineNumber: 157,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -529,14 +567,14 @@ const AdminPage = async ()=>{
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(PhoneIcon, {}, void 0, false, {
                                                             fileName: "[project]/app/admin/page.js",
-                                                            lineNumber: 148,
+                                                            lineNumber: 162,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         reg.phone
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/admin/page.js",
-                                                    lineNumber: 147,
+                                                    lineNumber: 161,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -546,7 +584,7 @@ const AdminPage = async ()=>{
                                                             children: "ID:"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/admin/page.js",
-                                                            lineNumber: 152,
+                                                            lineNumber: 166,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         " ",
@@ -556,32 +594,42 @@ const AdminPage = async ()=>{
                                                             children: "Alamat:"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/admin/page.js",
-                                                            lineNumber: 152,
+                                                            lineNumber: 166,
                                                             columnNumber: 53
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         " ",
-                                                        reg.address
+                                                        reg.address,
+                                                        " | ",
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                            children: "Waktu:"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/admin/page.js",
+                                                            lineNumber: 166,
+                                                            columnNumber: 94
+                                                        }, ("TURBOPACK compile-time value", void 0)),
+                                                        " ",
+                                                        reg.created_at ? new Date(reg.created_at).toLocaleString('id-ID') : '-'
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/admin/page.js",
-                                                    lineNumber: 151,
+                                                    lineNumber: 165,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/admin/page.js",
-                                            lineNumber: 142,
+                                            lineNumber: 156,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, reg.id, true, {
                                     fileName: "[project]/app/admin/page.js",
-                                    lineNumber: 130,
+                                    lineNumber: 144,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)))
                         }, void 0, false, {
                             fileName: "[project]/app/admin/page.js",
-                            lineNumber: 128,
+                            lineNumber: 142,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]

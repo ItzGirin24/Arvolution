@@ -1,0 +1,3 @@
+{
+  "/api/admin/delete-registration/[id]/route": "app/api/admin/delete-registration/[id]/route.js"
+}

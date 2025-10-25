@@ -24,8 +24,8 @@ const ContactPage = () => {
   const contacts = [
     {
       name: "WhatsApp",
-      value: "0877-3210-0000",
-      href: "https://wa.me/628773210000",
+      value: "0857-0188-3951",
+      href: "https://wa.me/6285701883951",
       icon: <WhatsappIcon />,
       color: "from-green-500 to-green-600",
     },
@@ -44,11 +44,11 @@ const ContactPage = () => {
       color: "from-pink-500 to-purple-600",
     },
     {
-      name: "TikTok",
-      value: "@arvolution.id",
-      href: "https://tiktok.com/@arvolution.id",
-      icon: <TiktokIcon />,
-      color: "from-gray-800 to-gray-900",
+      name: "Instagram OSIS",
+      value: "@osisarwestro",
+      href: "https://www.instagram.com/osisarwestro/",
+      icon: <InstagramIcon />,
+      color: "from-pink-500 to-purple-600",
     },
   ];
 
@@ -97,8 +97,15 @@ const ContactPage = () => {
               {/* Content */}
               <div className="relative z-10 flex items-start gap-6">
                 {/* Icon */}
-                <div className={`flex-shrink-0 w-16 h-16 bg-gradient-to-br ${contact.color} rounded-2xl flex items-center justify-center text-white shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}>
-                  {contact.icon}
+                <div className={`flex-shrink-0 w-16 h-16 bg-gradient-to-br ${contact.color} rounded-2xl flex items-center justify-center text-white shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 ${contact.name === 'WhatsApp' ? 'flex-col justify-center' : ''}`}>
+                  {contact.name === 'WhatsApp' ? (
+                    <div className="flex flex-col items-center justify-center h-full">
+                      <div className="mb-0.5">{contact.icon}</div>
+                      <span className="text-xs font-bold leading-none">WA</span>
+                    </div>
+                  ) : (
+                    contact.icon
+                  )}
                 </div>
                 
                 {/* Text */}

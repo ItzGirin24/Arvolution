@@ -1,6 +1,6 @@
-import { getSession } from '../../lib/iron.js';
-import { redirect } from 'next/navigation';
-import db from '../../database.js';
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 // --- Helper: Ikon SVG untuk UI yang lebih menarik ---
@@ -30,45 +30,98 @@ const PhoneIcon = () => (
     </svg>
 );
 
-// --- Fungsi Server-side ---
+// --- Komponen Halaman (Client Component) ---
 
-async function getRegistrations() {
-  // Ambil data (asumsi db.prepare().all() aman)
-  const registrations = db.prepare('SELECT * FROM registrations').all();
-  return registrations;
-}
+const AdminPage = () => {
+  const [registrations, setRegistrations] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [deletingId, setDeletingId] = useState(null);
 
-// --- Komponen Halaman (Server Component) ---
+  useEffect(() => {
+    fetchRegistrations();
+  }, []);
 
-const AdminPage = async () => {
-  const session = await getSession();
+  const fetchRegistrations = async () => {
+    try {
+      const res = await fetch('/api/admin/registrations');
+      if (!res.ok) throw new Error('Failed to fetch registrations');
+      const data = await res.json();
+      setRegistrations(data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  if (!session.user) {
-    redirect('/login');
+  const handleDelete = async (id) => {
+    if (!confirm('Apakah Anda yakin ingin menghapus pendaftaran ini?')) return;
+
+    setDeletingId(id);
+    try {
+      const res = await fetch(`/api/admin/delete-registration/${id}`, {
+        method: 'DELETE',
+      });
+
+      if (!res.ok) throw new Error('Failed to delete registration');
+
+      // Remove from local state
+      setRegistrations(registrations.filter(reg => reg.id !== id));
+    } catch (err) {
+      alert('Gagal menghapus pendaftaran: ' + err.message);
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Memuat data...</p>
+        </div>
+      </div>
+    );
   }
 
-  const registrations = await getRegistrations();
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-red-600 mb-4">Error: {error}</p>
+          <button
+            onClick={fetchRegistrations}
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg"
+          >
+            Coba Lagi
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     // Latar belakang halaman
     <div className="min-h-screen bg-gray-100 py-12 px-4 sm:px-6 lg:px-8">
       <div className="container mx-auto max-w-7xl">
-        
+
         {/* Header Halaman */}
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
           <h1 className="text-3xl font-bold text-gray-800">
             Admin Dashboard
           </h1>
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 w-full sm:w-auto">
             <Link
               href="/admin/stats"
-              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-all duration-300"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-all duration-300 text-center"
             >
               Manage Stats
             </Link>
             <Link
               href="/api/logout"
-              className="group flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-all duration-300 ease-in-out transform hover:-translate-y-0.5"
+              className="group flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-all duration-300 ease-in-out transform hover:-translate-y-0.5"
             >
               <LogoutIcon />
               <span>Logout</span>
@@ -78,7 +131,7 @@ const AdminPage = async () => {
 
         {/* Konten Utama (Card) */}
         <div className="bg-white rounded-xl shadow-xl overflow-hidden">
-          
+
           {/* Header Card */}
           <div className="p-6 border-b border-gray-200">
             <h2 className="text-2xl font-semibold text-gray-700">Registrations</h2>
@@ -103,6 +156,8 @@ const AdminPage = async () => {
                   <th className="py-3 px-5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Phone</th>
                   <th className="py-3 px-5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Address</th>
                   <th className="py-3 px-5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Competition</th>
+                  <th className="py-3 px-5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Waktu Pendaftaran</th>
+                  <th className="py-3 px-5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
@@ -117,6 +172,18 @@ const AdminPage = async () => {
                       <span className="px-2.5 py-0.5 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
                         {reg.competition}
                       </span>
+                    </td>
+                    <td className="py-4 px-5 text-sm text-gray-700">
+                      {reg.created_at ? new Date(reg.created_at).toLocaleString('id-ID') : '-'}
+                    </td>
+                    <td className="py-4 px-5 text-sm">
+                      <button
+                        onClick={() => handleDelete(reg.id)}
+                        className="text-red-600 hover:text-red-900 font-medium"
+                        disabled={deletingId === reg.id}
+                      >
+                        {deletingId === reg.id ? 'Menghapus...' : 'Hapus'}
+                      </button>
                     </td>
                   </tr>
                 ))}
@@ -149,8 +216,17 @@ const AdminPage = async () => {
                     {reg.phone}
                   </p>
                   <p className="text-xs text-gray-500 mt-2">
-                    <strong>ID:</strong> {reg.id} | <strong>Alamat:</strong> {reg.address}
+                    <strong>ID:</strong> {reg.id} | <strong>Alamat:</strong> {reg.address} | <strong>Waktu:</strong> {reg.created_at ? new Date(reg.created_at).toLocaleString('id-ID') : '-'}
                   </p>
+                  <div className="mt-2">
+                    <button
+                      onClick={() => handleDelete(reg.id)}
+                      className="text-red-600 hover:text-red-900 font-medium text-sm"
+                      disabled={deletingId === reg.id}
+                    >
+                      {deletingId === reg.id ? 'Menghapus...' : 'Hapus'}
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}

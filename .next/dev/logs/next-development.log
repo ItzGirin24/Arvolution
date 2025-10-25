@@ -1,12 +1,12 @@
-[00:00:02.244] Server  LOG      ✓ Ready in 1354ms
-[00:00:05.281] Server  LOG      ○ Compiling / ...
-[00:00:08.157] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:09.932] Browser LOG     Using default stats
-[00:00:11.202] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:11.516] Browser LOG     Using default stats
-[00:00:52.786] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:53.302] Browser LOG     Using default stats
-[00:02:59.620] Server  WARN     ⚠ Cross origin request detected from 10.20.1.199 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+[00:00:02.229] Server  LOG      ✓ Ready in 1553ms
+[00:00:02.246] Server  WARN     ⚠ Cross origin request detected from 10.20.1.199 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
 Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
-[00:02:59.651] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:03:00.942] Browser LOG     Using default stats
+[00:00:05.320] Server  LOG      ○ Compiling /register ...
+[00:00:09.575] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:09.577] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:11.120] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:11.448] Browser LOG     Using default stats
+[00:00:21.719] Server  WARN    Error: Route "/api/admin/delete-registration/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+[00:00:34.377] Server  WARN    Error: Route "/api/admin/delete-registration/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+[00:01:40.252] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:51.464] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
