@@ -86,6 +86,12 @@ db.exec(`
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   )
 `);
+// Add google_id column if it doesn't exist (for existing databases)
+try {
+    db.exec(`ALTER TABLE registrations ADD COLUMN google_id TEXT;`);
+} catch (error) {
+// Column might already exist, ignore error
+}
 // Insert admin user if not exists
 const adminUser = db.prepare('SELECT * FROM users WHERE username = ?').get('admin');
 if (!adminUser) {

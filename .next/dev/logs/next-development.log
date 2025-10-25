@@ -289,3 +289,7 @@ It can also happen if the client has a browser extension installed which messes 
                 ...
       ...
 
+[00:01:51.460] Server  ERROR   SqliteError: table registrations has no column named google_id
+[00:03:12.395] Server  ERROR   SqliteError: table registrations has no column named google_id
+[00:03:13.517] Server  ERROR   SqliteError: table registrations has no column named google_id
+[00:03:14.580] Server  ERROR   SqliteError: table registrations has no column named google_id
